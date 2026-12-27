@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#080b12">
+  <title>NEON RUN — Street Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Neon Run street racing game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Run home"><span class="brand-mark">N</span><span>NEON<span class="brand-light">RUN</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span> NIGHT CIRCUIT <i></i> <span id="weatherLabel">CLEAR · 02:14 AM</span></div>
+      <button class="sound-btn" id="soundBtn" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="hud hidden" id="hud" aria-live="polite">
+      <div class="hud-left"><div class="position"><b id="position">01</b><span>POSITION</span></div><div class="race-info"><span class="eyebrow">RACE DISTANCE</span><div class="progress-track"><div id="raceProgress"></div></div><div class="distance-row"><span id="distance">0.0 km</span><span>3.2 km</span></div></div></div>
+      <div class="hud-right"><div class="speed-wrap"><div class="speed"><span id="speed">0</span><small>KM/H</small></div><div class="gear">GEAR <b id="gear">1</b></div></div><div class="nitro-box"><div class="nitro-label"><span>N₂O BOOST</span><b id="nitroPct">100%</b></div><div class="nitro-track"><div id="nitroFill"></div></div></div></div>
+      <button class="pause-btn" id="pauseBtn" aria-label="Pause race">Ⅱ</button>
+    </section>
+
+    <section class="home-screen" id="homeScreen">
+      <div class="hero-copy">
+        <div class="season-tag"><span>01</span> UNDER THE CITY LIGHTS</div>
+        <h1>OWN THE<br><em>NIGHT.</em></h1>
+        <p class="intro">No rules. No limits. Just you, the street<br class="desktop-break"> and everything you’ve got.</p>
+        <div class="hero-actions"><button class="primary-btn" id="raceBtn">START STREET RACE <span>↗</span></button><div class="record"><span class="record-icon">⌁</span><div><b>YOUR BEST</b><small id="bestTime">NO RECORD YET</small></div></div></div>
+      </div>
+      <div class="car-caption"><span class="caption-line"></span><span id="carCaption">01 / 04 &nbsp; · &nbsp; THE NIGHTFALL</span></div>
+      <div class="bottom-bar"><span>01 <i>/</i> 04 &nbsp; SELECT YOUR MACHINE</span><div class="car-picker" id="carPicker"></div><span class="swipe-hint">← &nbsp; SWIPE TO EXPLORE &nbsp; →</span></div>
+      <div class="vertical-label">STREET SERIES <span>—</span> LOS ANGELES</div>
+    </section>
+
+    <section class="overlay hidden" id="pauseOverlay"><div class="dialog"><span class="eyebrow">TAKE A BREATHER</span><h2>RACE PAUSED</h2><p>The streets will wait.</p><button class="primary-btn" id="resumeBtn">BACK TO RACE <span>↗</span></button><button class="text-btn" id="quitBtn">END RACE</button></div></section>
+    <section class="overlay hidden" id="resultOverlay"><div class="dialog result-dialog"><span class="eyebrow" id="resultEyebrow">FINISH LINE</span><h2 id="resultTitle">NIGHT<br>CONQUERED.</h2><p id="resultSub">You left your mark on the city.</p><div class="result-stats"><div><span>FINISH TIME</span><b id="finishTime">—</b></div><div><span>TOP SPEED</span><b id="topSpeed">—</b></div><div><span>NEAR MISSES</span><b id="nearMisses">—</b></div></div><button class="primary-btn" id="againBtn">RACE AGAIN <span>↗</span></button><button class="text-btn" id="garageBtn">BACK TO GARAGE</button></div></section>
+
+    <div class="toast hidden" id="toast">CLEAN OVERTAKE <span>+250</span></div>
+    <div class="mobile-controls hidden" id="mobileControls"><div class="steer-controls"><button data-control="left" aria-label="Steer left">‹</button><button data-control="right" aria-label="Steer right">›</button></div><div class="drive-controls"><button class="nitro-control" data-control="nitro" aria-label="Nitro boost">N₂O</button><button class="gas-control" data-control="gas" aria-label="Accelerate">▲</button></div></div>
+    <footer class="footer"><span>© 2025 NEON RUN MOTORSPORT</span><span class="controls-hint">WASD / ARROWS <i>STEER</i> &nbsp; · &nbsp; <kbd>SPACE</kbd> <i>NITRO</i></span><span>BUILT FOR THE BOLD <b>✳</b></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
